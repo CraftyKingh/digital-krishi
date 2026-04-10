@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Krishi — AI-Powered Smart Agriculture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --green-dark: #1B5E20;
+      --green-primary: #2E7D32;
+      --green-mid: #388E3C;
+      --green-light: #4CAF50;
+      --green-pale: #A5D6A7;
+      --green-soft: #E8F5E9;
+      --green-glass: rgba(46,125,50,0.12);
+      --white: #fff;
+      --offwhite: #F9FBF9;
+      --text-dark: #1a2e1b;
+      --text-mid: #3a5a3c;
+      --text-muted: #7a9b7c;
+      --shadow: 0 8px 40px rgba(46,125,50,0.13);
+      --shadow-lg: 0 20px 60px rgba(46,125,50,0.18);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ──────────────── SCROLLBAR ──────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--green-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 10px; }
+
+    /* ──────────────── NAVBAR ──────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1.5px solid rgba(76,175,80,0.13);
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      height: 60px;
+      box-shadow: 0 4px 24px rgba(46,125,50,0.10);
+      background: rgba(255,255,255,0.96);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .nav-logo-icon::after {
+      content: '';
+      position: absolute; top: -5px; right: -5px;
+      width: 12px; height: 12px;
+      background: #A5D6A7;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+    .nav-logo-icon i { color: white; font-size: 18px; }
+    .nav-logo-text {
+      font-size: 1.25rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .nav-logo-text span { font-weight: 400; }
+    .nav-menu { display: flex; gap: 2px; list-style: none; }
+    .nav-menu a {
+      text-decoration: none; color: var(--text-mid);
+      font-size: 0.88rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-menu a:hover { color: var(--green-primary); background: var(--green-soft); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-login {
+      padding: 8px 20px; border: 1.5px solid var(--green-primary);
+      color: var(--green-primary); border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      background: transparent; transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-login:hover { background: var(--green-primary); color: white; }
+    .btn-signup {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      color: white; border: none; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition); text-decoration: none;
+      box-shadow: 0 4px 14px rgba(76,175,80,0.35);
+    }
+    .btn-signup:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(76,175,80,0.45); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--green-primary); border-radius: 2px; transition: var(--transition); }
+
+    /* ──────────────── HERO ──────────────── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(27,94,32,0.88) 0%, rgba(46,125,50,0.72) 50%, rgba(76,175,80,0.55) 100%),
+        url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 0 5%; padding-top: 72px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, white);
+    }
+    .hero-particles {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .particle {
+      position: absolute; width: 6px; height: 6px;
+      background: rgba(165,214,167,0.5);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    .hero-content { max-width: 680px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 18px; border-radius: 50px;
+      color: white; font-size: 0.8rem; font-weight: 500;
+      margin-bottom: 28px;
+      animation: fadeInDown 0.7s ease forwards;
+    }
+    .hero-badge i { color: #A5D6A7; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      color: white; line-height: 1.12; margin-bottom: 22px;
+      animation: fadeInDown 0.8s 0.1s ease forwards; opacity: 0;
+    }
+    .hero h1 em { font-style: italic; color: #A5D6A7; }
+    .hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.85);
+      line-height: 1.75; margin-bottom: 38px; max-width: 520px;
+      animation: fadeInDown 0.8s 0.2s ease forwards; opacity: 0;
+    }
+    .hero-cta {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeInDown 0.8s 0.3s ease forwards; opacity: 0;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 15px 32px;
+      background: linear-gradient(135deg, #4CAF50, #66BB6A);
+      color: white; border: none; border-radius: 12px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: var(--transition); text-decoration: none;
+      box-shadow: 0 8px 28px rgba(76,175,80,0.5);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(76,175,80,0.6); }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 15px 32px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      color: white; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 12px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition); text-decoration: none;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.25); }
+    .hero-stats {
+      position: absolute; bottom: 140px; right: 5%;
+      display: flex; gap: 16px;
+      animation: fadeInRight 0.8s 0.5s ease forwards; opacity: 0;
+    }
+    .hero-stat-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px; padding: 18px 24px; text-align: center; color: white;
+    }
+    .hero-stat-card .num { font-size: 1.9rem; font-weight: 800; color: #A5D6A7; }
+    .hero-stat-card .label { font-size: 0.75rem; opacity: 0.8; margin-top: 4px; }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ──────────────── SECTIONS ──────────────── */
+    section { padding: 96px 5%; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--green-primary); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: ''; width: 28px; height: 2px; background: var(--green-primary);
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      color: var(--text-dark); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--text-muted); font-size: 1rem; line-height: 1.7; max-width: 520px;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-label { justify-content: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    /* ──────────────── FEATURES ──────────────── */
+    #features { background: var(--offwhite); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+    }
+    .feature-card {
+      background: white; border-radius: var(--radius);
+      padding: 36px 30px;
+      border: 1.5px solid rgba(76,175,80,0.1);
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--green-soft), white);
+      opacity: 0; transition: var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--green-light); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--green-soft), #C8E6C9);
+      border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; position: relative; z-index: 1;
+      transition: var(--transition);
+    }
+    .feature-card:hover .feature-icon {
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+    }
+    .feature-icon i { font-size: 24px; color: var(--green-primary); transition: var(--transition); }
+    .feature-card:hover .feature-icon i { color: white; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; position: relative; z-index: 1; }
+    .feature-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; position: relative; z-index: 1; }
+    .feature-arrow {
+      position: absolute; bottom: 24px; right: 24px;
+      width: 36px; height: 36px;
+      border-radius: 50%; background: var(--green-soft);
+      display: flex; align-items: center; justify-content: center;
+      transform: rotate(-45deg); transition: var(--transition);
+    }
+    .feature-card:hover .feature-arrow { background: var(--green-light); transform: rotate(0deg); }
+    .feature-arrow i { color: var(--green-primary); font-size: 13px; }
+    .feature-card:hover .feature-arrow i { color: white; }
+
+    /* ──────────────── HOW IT WORKS ──────────────── */
+    #how-it-works {
+      background: linear-gradient(160deg, var(--green-soft) 0%, white 60%);
+    }
+    .steps-wrapper { display: flex; gap: 0; position: relative; }
+    .steps-wrapper::before {
+      content: '';
+      position: absolute; top: 48px; left: calc(160px / 2);
+      right: calc(160px / 2);
+      height: 2px;
+      background: linear-gradient(to right, var(--green-light), var(--green-pale));
+      z-index: 0;
+    }
+    .step {
+      flex: 1; text-align: center; padding: 0 20px; position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 96px; height: 96px;
+      background: white;
+      border: 3px solid var(--green-light);
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 8px 28px rgba(76,175,80,0.2);
+      transition: var(--transition);
+    }
+    .step:hover .step-num {
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      border-color: transparent;
+      transform: scale(1.08);
+    }
+    .step-num i { font-size: 26px; color: var(--green-primary); transition: var(--transition); }
+    .step:hover .step-num i { color: white; }
+    .step-num-badge {
+      font-size: 0.7rem; font-weight: 700; color: var(--green-light);
+      transition: var(--transition);
+    }
+    .step:hover .step-num-badge { color: rgba(255,255,255,0.8); }
+    .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .step p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ──────────────── AI IDENTIFIER ──────────────── */
+    #ai-identifier { background: var(--offwhite); }
+    .ai-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .ai-upload-zone {
+      background: white; border-radius: var(--radius);
+      padding: 40px; border: 2px dashed rgba(76,175,80,0.3);
+      transition: var(--transition); cursor: pointer;
+      text-align: center;
+    }
+    .ai-upload-zone:hover, .ai-upload-zone.drag-over {
+      border-color: var(--green-light);
+      background: var(--green-soft);
+    }
+    .upload-icon {
+      width: 80px; height: 80px;
+      background: var(--green-soft);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .upload-icon i { font-size: 32px; color: var(--green-primary); }
+    .ai-upload-zone h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .ai-upload-zone p { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 20px; }
+    .btn-upload {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      color: white; border: none; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-upload:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(76,175,80,0.4); }
+    #fileInput { display: none; }
+    .or-divider {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--text-muted); font-size: 0.85rem; margin: 24px 0;
+    }
+    .or-divider::before, .or-divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(76,175,80,0.2);
+    }
+    .ai-input-group { display: flex; gap: 10px; }
+    .ai-text-input {
+      flex: 1; padding: 14px 18px;
+      border: 1.5px solid rgba(76,175,80,0.25); border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      background: white; color: var(--text-dark); outline: none;
+      transition: var(--transition);
+    }
+    .ai-text-input:focus { border-color: var(--green-light); box-shadow: 0 0 0 3px rgba(76,175,80,0.1); }
+    .btn-analyze {
+      padding: 14px 26px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      color: white; border: none; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      transition: var(--transition); white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(76,175,80,0.4);
+    }
+    .btn-analyze:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(76,175,80,0.5); }
+
+    .ai-results { position: relative; }
+    .results-card {
+      background: white; border-radius: var(--radius);
+      padding: 36px; box-shadow: var(--shadow);
+      border: 1.5px solid rgba(76,175,80,0.1);
+      display: none;
+    }
+    .results-card.visible { display: block; animation: fadeInUp 0.5s ease; }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    .result-header {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--green-soft);
+    }
+    .result-plant-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    }
+    .result-plant-icon i { font-size: 26px; color: white; }
+    .result-plant-name { font-size: 1.4rem; font-weight: 800; color: var(--green-primary); }
+    .result-plant-sci { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+    .result-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tag {
+      padding: 5px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 600;
+    }
+    .tag-season { background: #FFF3E0; color: #E65100; }
+    .tag-region { background: #E3F2FD; color: #1565C0; }
+    .tag-confidence { background: #E8F5E9; color: #1B5E20; }
+    .result-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+    .result-info-item {
+      background: var(--green-soft); border-radius: 10px; padding: 14px;
+    }
+    .result-info-item .label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+    .result-info-item .value { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+    .result-tips h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .tip-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 8px; font-size: 0.875rem; color: var(--text-mid);
+    }
+    .tip-item i { color: var(--green-light); margin-top: 2px; flex-shrink: 0; }
+
+    /* Loader */
+    .ai-loader {
+      display: none; text-align: center; padding: 60px 40px;
+      background: white; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .ai-loader.visible { display: block; }
+    .scan-ring {
+      width: 90px; height: 90px; border-radius: 50%;
+      border: 3px solid var(--green-soft);
+      border-top-color: var(--green-primary);
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+      position: relative;
+    }
+    .scan-ring::after {
+      content: '';
+      position: absolute; inset: 8px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--green-light);
+      animation: spin 0.7s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .scan-ring i {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--green-primary); font-size: 26px;
+    }
+    .loader-text { font-size: 1rem; font-weight: 600; color: var(--green-primary); margin-top: 16px; }
+    .loader-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+    .loader-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+    .loader-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green-light); animation: dotBounce 1.2s infinite;
+    }
+    .loader-dot:nth-child(2) { animation-delay: 0.2s; }
+    .loader-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dotBounce { 0%,80%,100%{transform:scale(0.6);opacity:0.5;} 40%{transform:scale(1);opacity:1;} }
+
+    .empty-state {
+      text-align: center; padding: 60px 40px;
+      background: white; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .empty-state-icon { font-size: 60px; color: var(--green-pale); margin-bottom: 16px; }
+    .empty-state h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .empty-state p { color: var(--text-muted); font-size: 0.875rem; }
+
+    /* ──────────────── STATS ──────────────── */
+    #stats {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 60%, var(--green-mid) 100%);
+      padding: 80px 5%;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .stat-card {
+      text-align: center; padding: 40px 24px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .stat-card:hover { background: rgba(255,255,255,0.15); transform: translateY(-4px); }
+    .stat-num { font-size: 2.8rem; font-weight: 900; color: white; line-height: 1; }
+    .stat-num span { color: #A5D6A7; }
+    .stat-label { color: rgba(255,255,255,0.75); font-size: 0.875rem; margin-top: 10px; }
+    .stat-icon { color: rgba(165,214,167,0.6); font-size: 32px; margin-bottom: 14px; }
+
+    /* ──────────────── TESTIMONIALS ──────────────── */
+    #testimonials { background: white; }
+    .testimonial-slider { position: relative; overflow: hidden; }
+    .testimonials-track {
+      display: flex; transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    }
+    .testimonial-card {
+      min-width: 100%; padding: 0 20px;
+      display: flex; justify-content: center;
+    }
+    .testimonial-inner {
+      max-width: 680px; width: 100%;
+      background: var(--offwhite); border-radius: var(--radius);
+      padding: 48px; border: 1.5px solid rgba(76,175,80,0.1);
+      position: relative;
+    }
+    .testimonial-inner::before {
+      content: '\201C';
+      position: absolute; top: 20px; left: 32px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 6rem; color: var(--green-soft); line-height: 1;
+    }
+    .testimonial-text {
+      font-size: 1.05rem; line-height: 1.8; color: var(--text-mid);
+      margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .author-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.2rem; font-weight: 700;
+    }
+    .author-name { font-weight: 700; font-size: 0.95rem; }
+    .author-loc { color: var(--text-muted); font-size: 0.8rem; }
+    .stars { color: #FFC107; font-size: 0.9rem; margin-top: 3px; }
+    .slider-controls {
+      display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 36px;
+    }
+    .slider-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green-pale); cursor: pointer; transition: var(--transition);
+      border: none;
+    }
+    .slider-dot.active { background: var(--green-primary); width: 24px; border-radius: 4px; }
+    .slider-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1.5px solid var(--green-light); background: white;
+      color: var(--green-primary); cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slider-btn:hover { background: var(--green-primary); color: white; border-color: var(--green-primary); }
+
+    /* ──────────────── AUTH MODAL ──────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(15,30,16,0.65);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .auth-modal {
+      background: white; border-radius: 24px; width: 100%; max-width: 460px;
+      padding: 48px 44px; position: relative;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+      transform: scale(0.9) translateY(20px); transition: var(--transition);
+    }
+    .modal-overlay.active .auth-modal { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-soft); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green-primary); font-size: 14px; transition: var(--transition);
+    }
+    .modal-close:hover { background: var(--green-primary); color: white; }
+    .auth-tabs { display: flex; background: var(--green-soft); border-radius: 10px; padding: 4px; margin-bottom: 32px; }
+    .auth-tab {
+      flex: 1; text-align: center; padding: 10px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      border: none; background: transparent; color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .auth-tab.active { background: white; color: var(--green-primary); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .auth-logo {
+      display: flex; align-items: center; gap: 10px; justify-content: center;
+      margin-bottom: 8px;
+    }
+    .auth-logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    }
+    .auth-logo-icon i { color: white; font-size: 16px; }
+    .auth-title { font-family: 'DM Serif Display', serif; font-size: 1.7rem; text-align: center; margin-bottom: 4px; }
+    .auth-sub { text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-mid); margin-bottom: 7px; }
+    .form-input {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid rgba(76,175,80,0.25); border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      background: white; color: var(--text-dark); outline: none;
+      transition: var(--transition);
+    }
+    .form-input:focus { border-color: var(--green-light); box-shadow: 0 0 0 3px rgba(76,175,80,0.1); }
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap i {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 14px;
+    }
+    .input-icon-wrap .form-input { padding-left: 40px; }
+    .btn-auth {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      color: white; border: none; border-radius: 11px;
+      font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition); margin-top: 6px;
+    }
+    .btn-auth:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(76,175,80,0.45); }
+    .auth-footer-text { text-align: center; margin-top: 18px; font-size: 0.82rem; color: var(--text-muted); }
+    .auth-footer-text a { color: var(--green-primary); font-weight: 600; text-decoration: none; }
+
+    /* ──────────────── ABOUT ──────────────── */
+    #about { background: var(--offwhite); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-visual {
+      position: relative; border-radius: 24px; overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .about-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .about-visual-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 14px; padding: 14px 20px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    }
+    .about-badge-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-badge-icon i { color: white; font-size: 18px; }
+    .about-badge-num { font-size: 1.3rem; font-weight: 900; color: var(--green-primary); }
+    .about-badge-label { font-size: 0.75rem; color: var(--text-muted); }
+    .about-list { list-style: none; margin-top: 24px; }
+    .about-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid rgba(76,175,80,0.1); font-size: 0.9rem;
+    }
+    .about-list li:last-child { border-bottom: none; }
+    .about-list i { color: var(--green-light); margin-top: 2px; flex-shrink: 0; }
+
+    /* ──────────────── CONTACT / FOOTER ──────────────── */
+    #contact {
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-primary) 100%);
+      color: white;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact-info h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 14px; }
+    .contact-info p { opacity: 0.8; line-height: 1.7; margin-bottom: 32px; font-size: 0.95rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item span { font-size: 0.9rem; opacity: 0.85; }
+    .newsletter-box {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius); padding: 36px;
+    }
+    .newsletter-box h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .newsletter-box p { font-size: 0.875rem; opacity: 0.8; margin-bottom: 24px; }
+    .newsletter-form { display: flex; flex-direction: column; gap: 12px; }
+    .newsletter-input {
+      padding: 13px 18px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white; font-family: 'Poppins', sans-serif; font-size: 0.875rem; outline: none;
+      transition: var(--transition);
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.5); }
+    .newsletter-input:focus { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.15); }
+    .btn-newsletter {
+      padding: 13px; border-radius: 10px;
+      background: white; color: var(--green-primary);
+      border: none; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-newsletter:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,255,255,0.3); }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark); padding: 56px 5% 28px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 260px; }
+    .social-links { display: flex; gap: 10px; margin-top: 20px; }
+    .social-link {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6); font-size: 14px; text-decoration: none;
+      transition: var(--transition);
+    }
+    .social-link:hover { background: var(--green-light); color: white; }
+    .footer-col h4 { color: white; font-size: 0.875rem; font-weight: 700; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.5); font-size: 0.85rem; text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--green-pale); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    /* ──────────────── MOBILE ──────────────── */
+    @media (max-width: 900px) {
+      .nav-menu, .nav-actions { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { display: none; }
+      .ai-wrapper, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .steps-wrapper { flex-direction: column; gap: 32px; }
+      .steps-wrapper::before { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 64px 5%; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .result-info-grid { grid-template-columns: 1fr; }
+      .auth-modal { padding: 36px 28px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%; width: 75%; max-width: 320px; height: 100vh;
+      background: white; z-index: 1500; padding: 80px 32px 40px;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.15);
+      transition: right 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .mobile-nav.open { right: 0; }
+    .mobile-nav ul { list-style: none; }
+    .mobile-nav ul li { border-bottom: 1px solid var(--green-soft); }
+    .mobile-nav ul li a {
+      display: block; padding: 16px 0;
+      text-decoration: none; color: var(--text-dark); font-weight: 500;
+      transition: var(--transition);
+    }
+    .mobile-nav ul li a:hover { color: var(--green-primary); padding-left: 6px; }
+    .mobile-nav-actions { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .mobile-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      z-index: 1400; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .mobile-overlay.active { opacity: 1; pointer-events: all; }
+    .mobile-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-soft); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green-primary);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" href="#home">
+    <div class="nav-logo-icon">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <span class="nav-logo-text">Digital <span>Krishi</span></span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#ai-identifier">AI Identifier</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-login" href="#" onclick="openModal('login'); return false;">Login</a>
+    <a class="btn-signup" href="#" onclick="openModal('signup'); return false;">Sign Up</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMobile()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobile()"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="#home" onclick="closeMobile()">Home</a></li>
+    <li><a href="#features" onclick="closeMobile()">Features</a></li>
+    <li><a href="#how-it-works" onclick="closeMobile()">How It Works</a></li>
+    <li><a href="#ai-identifier" onclick="closeMobile()">AI Identifier</a></li>
+    <li><a href="#about" onclick="closeMobile()">About</a></li>
+    <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+  </ul>
+  <div class="mobile-nav-actions">
+    <a class="btn-login" href="#" onclick="openModal('login'); closeMobile(); return false;" style="text-align:center;">Login</a>
+    <a class="btn-signup" href="#" onclick="openModal('signup'); closeMobile(); return false;" style="text-align:center;">Sign Up</a>
+  </div>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="home" class="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-microchip"></i>
+      AI-Powered Smart Agriculture Platform
+    </div>
+    <h1>Smart Farming <em>Powered</em><br>by Artificial Intelligence</h1>
+    <p>Upload a photo or type a plant name — get instant identification, seasonal advice, disease detection, and region-specific crop recommendations tailored for every farmer.</p>
+    <div class="hero-cta">
+      <a href="#ai-identifier" class="btn-primary">
+        <i class="fas fa-seedling"></i> Try AI Identifier
+      </a>
+      <a href="#features" class="btn-outline-white">
+        <i class="fas fa-play-circle"></i> Get Started
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat-card">
+      <div class="num" id="heroNum1">0</div>
+      <div class="label">Plants Identified</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="num" id="heroNum2">0<span>%</span></div>
+      <div class="label">Accuracy Rate</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="num" id="heroNum3">0<span>K+</span></div>
+      <div class="label">Farmers Helped</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FEATURES ══════════════ -->
+<section id="features">
+  <div class="section-header center" data-aos="fade-up">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Powerful Features for<br>Modern Farmers</h2>
+    <p class="section-sub">From AI-powered plant identification to smart crop recommendations — everything your farm needs in one platform.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
+      <h3>AI Plant Identification</h3>
+      <p>Upload any plant image and our AI model identifies the species with 97%+ accuracy within seconds, powered by deep learning.</p>
+      <div class="feature-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
+      <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+      <h3>Seasonal Crop Recommendation</h3>
+      <p>Get AI-driven crop recommendations based on your region, soil type, and current season to maximize yield and profit.</p>
+      <div class="feature-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
+      <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Smart Farming Insights</h3>
+      <p>Access real-time insights on weather patterns, soil health, water requirements, and market trends for informed decision-making.</p>
+      <div class="feature-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="240">
+      <div class="feature-icon"><i class="fas fa-virus-slash"></i></div>
+      <h3>Disease Detection</h3>
+      <p>Detect crop diseases early from leaf images and receive instant treatment recommendations to prevent yield loss.</p>
+      <div class="feature-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="320">
+      <div class="feature-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+      <h3>Weather Integration</h3>
+      <p>Live weather alerts and forecasts integrated directly into your farming dashboard to plan irrigation and harvesting schedules.</p>
+      <div class="feature-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+      <h3>Region Suitability</h3>
+      <p>Understand which crops thrive in your specific geographic region based on altitude, rainfall, and temperature data.</p>
+      <div class="feature-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section id="how-it-works">
+  <div class="section-header center" data-aos="fade-up">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How Digital Krishi Works</h2>
+    <p class="section-sub">Three simple steps to transform how you identify plants and plan your crops.</p>
+  </div>
+  <div class="steps-wrapper">
+    <div class="step" data-aos="fade-up" data-aos-delay="0">
+      <div class="step-num">
+        <i class="fas fa-upload"></i>
+        <div class="step-num-badge">STEP 01</div>
+      </div>
+      <h3>Upload or Type</h3>
+      <p>Drag & drop a plant photo or type the plant name into our smart search field for instant processing.</p>
+    </div>
+    <div class="step" data-aos="fade-up" data-aos-delay="120">
+      <div class="step-num">
+        <i class="fas fa-brain"></i>
+        <div class="step-num-badge">STEP 02</div>
+      </div>
+      <h3>AI Analysis</h3>
+      <p>Our AI engine scans the image, cross-references a database of 50,000+ plants, and analyzes diseases, season fit, and region suitability.</p>
+    </div>
+    <div class="step" data-aos="fade-up" data-aos-delay="240">
+      <div class="step-num">
+        <i class="fas fa-check-circle"></i>
+        <div class="step-num-badge">STEP 03</div>
+      </div>
+      <h3>Get Smart Results</h3>
+      <p>Receive a full report: plant name, growing season, region suitability, disease alerts, and actionable farming tips.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AI IDENTIFIER ══════════════ -->
+<section id="ai-identifier">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-label">AI Tool</div>
+    <h2 class="section-title">Plant AI Identifier</h2>
+    <p class="section-sub">Upload an image or enter a plant name to get instant AI-powered identification and farming insights.</p>
+  </div>
+  <div class="ai-wrapper">
+    <div data-aos="fade-right">
+      <div class="ai-upload-zone" id="dropZone">
+        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <h3>Drag & Drop Plant Image</h3>
+        <p>Supports JPG, PNG, WEBP — max 10MB</p>
+        <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+          <i class="fas fa-folder-open"></i> Browse Files
+        </button>
+        <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)"/>
+      </div>
+      <div class="or-divider">or enter plant name</div>
+      <div class="ai-input-group">
+        <input type="text" class="ai-text-input" id="plantNameInput" placeholder="e.g., Tomato, Rice, Neem, Wheat..."/>
+        <button class="btn-analyze" id="analyzeBtn" onclick="runAnalysis()">
+          <i class="fas fa-microscope"></i> Analyze
+        </button>
+      </div>
+      <div id="previewBox" style="margin-top:16px; display:none;">
+        <img id="previewImg" style="width:100%; border-radius:12px; max-height:200px; object-fit:cover;" alt="Preview"/>
+      </div>
+    </div>
+
+    <div class="ai-results" data-aos="fade-left">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-state-icon"><i class="fas fa-leaf"></i></div>
+        <h3>Ready to Analyze</h3>
+        <p>Upload an image or type a plant name and click Analyze to see results here.</p>
+      </div>
+      <div class="ai-loader" id="aiLoader">
+        <div class="scan-ring"><i class="fas fa-dna"></i></div>
+        <div class="loader-text">AI Scanning...</div>
+        <div class="loader-sub">Analyzing plant features & cross-referencing database</div>
+        <div class="loader-dots">
+          <div class="loader-dot"></div>
+          <div class="loader-dot"></div>
+          <div class="loader-dot"></div>
+        </div>
+      </div>
+      <div class="results-card" id="resultsCard">
+        <div class="result-header">
+          <div class="result-plant-icon"><i class="fas fa-leaf"></i></div>
+          <div>
+            <div class="result-plant-name" id="resPlantName">—</div>
+            <div class="result-plant-sci" id="resPlantSci">—</div>
+          </div>
+        </div>
+        <div class="result-tags">
+          <span class="tag tag-season" id="resSeasonTag">🌱 Season</span>
+          <span class="tag tag-region" id="resRegionTag">📍 Region</span>
+          <span class="tag tag-confidence" id="resConfTag">✓ Confidence</span>
+        </div>
+        <div class="result-info-grid">
+          <div class="result-info-item">
+            <div class="label">Best Season</div>
+            <div class="value" id="resSeason">—</div>
+          </div>
+          <div class="result-info-item">
+            <div class="label">Region Suitability</div>
+            <div class="value" id="resRegion">—</div>
+          </div>
+          <div class="result-info-item">
+            <div class="label">Water Needs</div>
+            <div class="value" id="resWater">—</div>
+          </div>
+          <div class="result-info-item">
+            <div class="label">Growth Duration</div>
+            <div class="value" id="resDuration">—</div>
+          </div>
+        </div>
+        <div class="result-tips">
+          <h4><i class="fas fa-lightbulb" style="color:var(--green-light);margin-right:8px;"></i>Smart Growing Tips</h4>
+          <div id="resTips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="stat-icon"><i class="fas fa-users"></i></div>
+      <div class="stat-num"><span id="st1">0</span><span>K+</span></div>
+      <div class="stat-label">Farmers Trusted Worldwide</div>
+    </div>
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="80">
+      <div class="stat-icon"><i class="fas fa-seedling"></i></div>
+      <div class="stat-num"><span id="st2">0</span><span>K+</span></div>
+      <div class="stat-label">Plants Identified</div>
+    </div>
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="160">
+      <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+      <div class="stat-num"><span id="st3">0</span><span>%</span></div>
+      <div class="stat-label">AI Accuracy Rate</div>
+    </div>
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="240">
+      <div class="stat-icon"><i class="fas fa-globe-asia"></i></div>
+      <div class="stat-num"><span id="st4">0</span><span>+</span></div>
+      <div class="stat-label">Countries Supported</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual" data-aos="fade-right">
+      <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80" alt="Smart Farming"/>
+      <div class="about-visual-badge">
+        <div class="about-badge-icon"><i class="fas fa-award"></i></div>
+        <div>
+          <div class="about-badge-num">97%</div>
+          <div class="about-badge-label">AI Accuracy</div>
+        </div>
+      </div>
+    </div>
+    <div data-aos="fade-left">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Technology That Grows With Every Farmer</h2>
+      <p style="color:var(--text-muted); line-height:1.8; margin-bottom:12px;">
+        Digital Krishi was built to bridge the gap between cutting-edge artificial intelligence and the everyday needs of farmers across South Asia and beyond. Our mission is simple: make smart farming accessible to everyone.
+      </p>
+      <ul class="about-list">
+        <li><i class="fas fa-check-circle"></i><span>50,000+ plant species in our AI database</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Real-time disease detection with treatment recommendations</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Region & season aware crop planning tools</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Designed for Nepali, Indian & South Asian agriculture</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Works offline-first for low connectivity areas</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials">
+  <div class="section-header center" data-aos="fade-up">
+    <div class="section-label">Farmer Reviews</div>
+    <h2 class="section-title">Trusted by Farmers<br>Across the Region</h2>
+  </div>
+  <div class="testimonial-slider" data-aos="fade-up">
+    <div class="testimonials-track" id="testimonialTrack">
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <p class="testimonial-text">"Digital Krishi helped me identify a fungal disease on my tomato plants before it spread. Within minutes I had treatment options. I saved my entire harvest. This is the future of farming in Nepal!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author-name">Ram Bahadur Thapa</div>
+              <div class="author-loc">Chitwan, Nepal</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <p class="testimonial-text">"I uploaded a photo of an unknown weed growing in my paddy field. The AI identified it instantly and gave me safe removal methods. The seasonal crop tips have also doubled my wheat yield this year."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Sunita Devi Sharma</div>
+              <div class="author-loc">Morang, Nepal</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <p class="testimonial-text">"As a small farmer, I couldn't afford expert consultation. Digital Krishi gave me the same quality advice — for free. The region suitability feature is especially brilliant for our hilly terrain in Kaski."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">B</div>
+            <div>
+              <div class="author-name">Bikash Gurung</div>
+              <div class="author-loc">Kaski, Nepal</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-dot active" onclick="goToSlide(0)"></button>
+      <button class="slider-dot" onclick="goToSlide(1)"></button>
+      <button class="slider-dot" onclick="goToSlide(2)"></button>
+      <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info" data-aos="fade-right">
+      <div class="section-label" style="color:rgba(165,214,167,0.8);">Get In Touch</div>
+      <h2>We'd Love to Hear From You</h2>
+      <p>Have questions about Digital Krishi or want to collaborate? Our team is always happy to help farmers and agri-professionals.</p>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <span>hello@digitalkrishi.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <span>+977-01-XXXXXXX</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <span>Kathmandu, Bagmati Province, Nepal</span>
+      </div>
+    </div>
+    <div class="newsletter-box" data-aos="fade-left">
+      <h3>Stay Updated</h3>
+      <p>Subscribe to our newsletter for the latest farming tips, AI updates, and seasonal crop alerts delivered to your inbox.</p>
+      <div class="newsletter-form">
+        <input type="text" class="newsletter-input" placeholder="Your full name" name="subscriber_name"/>
+        <input type="email" class="newsletter-input" placeholder="Your email address" name="subscriber_email"/>
+        <button class="btn-newsletter" type="button">
+          <i class="fas fa-paper-plane"></i> Subscribe Now
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#home">
+        <div class="nav-logo-icon"><i class="fas fa-leaf"></i></div>
+        <span class="nav-logo-text">Digital <span>Krishi</span></span>
+      </a>
+      <p>Empowering every farmer with AI technology — from seed identification to harvest planning.</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#ai-identifier">AI Identifier</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Plant Identification</a></li>
+        <li><a href="#">Disease Detection</a></li>
+        <li><a href="#">Crop Recommendations</a></li>
+        <li><a href="#">Weather Alerts</a></li>
+        <li><a href="#">Market Insights</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">API Docs</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Digital Krishi. All rights reserved. Made with <i class="fas fa-heart" style="color:#4CAF50;"></i> for farmers.</p>
+    <p style="color:rgba(255,255,255,0.35); font-size:0.78rem;">Built with AI · Designed for Agriculture</p>
+  </div>
+</footer>
+
+<!-- ══════════════ AUTH MODAL ══════════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="auth-modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><i class="fas fa-leaf"></i></div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form class="auth-form active" id="loginForm" method="POST" action="login.php">
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-sub">Login to your Digital Krishi account</p>
+      <div class="form-group">
+        <label class="form-label" for="loginEmail">Email Address</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-envelope"></i>
+          <input class="form-input" type="email" id="loginEmail" name="email" placeholder="you@example.com" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-lock"></i>
+          <input class="form-input" type="password" id="loginPassword" name="password" placeholder="Your password" required/>
+        </div>
+      </div>
+      <button type="submit" class="btn-auth">
+        <i class="fas fa-sign-in-alt"></i> Login to Account
+      </button>
+      <p class="auth-footer-text">Don't have an account? <a href="#" onclick="switchTab('signup'); return false;">Sign up free</a></p>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form class="auth-form" id="signupForm" method="POST" action="signup.php">
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Join thousands of smart farmers today</p>
+      <div class="form-group">
+        <label class="form-label" for="signupName">Full Name</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-user"></i>
+          <input class="form-input" type="text" id="signupName" name="username" placeholder="Your full name" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="signupEmail">Email Address</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-envelope"></i>
+          <input class="form-input" type="email" id="signupEmail" name="email" placeholder="you@example.com" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="signupPassword">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-lock"></i>
+          <input class="form-input" type="password" id="signupPassword" name="password" placeholder="Create strong password" required minlength="6"/>
+        </div>
+      </div>
+      <button type="submit" class="btn-auth">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+      <p class="auth-footer-text">Already have an account? <a href="#" onclick="switchTab('login'); return false;">Login here</a></p>
+    </form>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  // ── AOS Init ──
+  AOS.init({ duration: 700, once: true, offset: 60 });
+
+  // ── Navbar scroll ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── Hero particles ──
+  const pContainer = document.getElementById('heroParticles');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${4 + Math.random() * 8}px;
+      height: ${4 + Math.random() * 8}px;
+      animation-duration: ${6 + Math.random() * 10}s;
+      animation-delay: ${Math.random() * 8}s;
+      opacity: ${0.2 + Math.random() * 0.5};
+    `;
+    pContainer.appendChild(p);
+  }
+
+  // ── Count-up animation ──
+  function countUp(el, target, duration = 1800, suffix = '') {
+    let start = 0, startTime = null;
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      const progress = Math.min((ts - startTime) / duration, 1);
+      const val = Math.floor(progress * target);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Hero stats
+  setTimeout(() => {
+    countUp(document.getElementById('heroNum1'), 120, 2000, 'K+');
+    countUp(document.getElementById('heroNum2'), 97, 1800);
+    countUp(document.getElementById('heroNum3'), 50, 1800);
+  }, 800);
+
+  // Stats section (trigger on visible)
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        countUp(document.getElementById('st1'), 50, 1600);
+        countUp(document.getElementById('st2'), 120, 1800);
+        countUp(document.getElementById('st3'), 97, 1600);
+        countUp(document.getElementById('st4'), 28, 1400);
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  statsObserver.observe(document.getElementById('stats'));
+
+  // ── Mobile nav ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('open');
+    document.getElementById('mobileOverlay').classList.add('active');
+  });
+  function closeMobile() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('active');
+  }
+
+  // ── Auth Modal ──
+  function openModal(tab) {
+    document.getElementById('authModal').classList.add('active');
+    switchTab(tab);
+  }
+  function closeModal() {
+    document.getElementById('authModal').classList.remove('active');
+  }
+  document.getElementById('authModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  function switchTab(tab) {
+    document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+    document.getElementById('signupTab').classList.toggle('active', tab === 'signup');
+    document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+    document.getElementById('signupForm').classList.toggle('active', tab === 'signup');
+  }
+
+  // ── Drag & Drop ──
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) processFile(file);
+  });
+
+  function handleFileUpload(e) { processFile(e.target.files[0]); }
+  function processFile(file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('previewImg').src = ev.target.result;
+      document.getElementById('previewBox').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ══════════════════════════════════════════════════
+  //  SMART FUZZY PLANT MATCHER  — typo & alias aware
+  // ══════════════════════════════════════════════════
+
+  // Plant database — each entry has canonical key + aliases array
+  const plantDB = {
+    'tomato': {
+      name: 'Tomato', sci: 'Solanum lycopersicum',
+      aliases: ['tamato','tomatto','tamoto','tometo','tomoto','tomto','tomat','tameto',
+                'tamto','timato','tumato','tomatos','टमाटर','tamatar'],
+      season: 'Spring & Autumn (Falgun–Jestha)',
+      region: 'Terai & Mid-hills of Nepal',
+      water: 'Moderate (1–1.5 inch/week)', duration: '70–85 days',
+      confidence: '98.4%',
+      tips: [
+        'Stake plants at 30cm height to improve air circulation.',
+        'Water at the base; avoid wetting foliage to prevent blight.',
+        'Apply potassium-rich fertilizer during fruiting stage.',
+        'Watch for late blight (Phytophthora) during monsoon season.'
+      ]
+    },
+    'rice': {
+      name: 'Rice', sci: 'Oryza sativa',
+      aliases: ['rce','rize','ric','rise','ryse','ryce','ricee','riice','dhan','paddy',
+                'paddi','pady','धान','chawal','chaawal','chaval'],
+      season: 'Monsoon (Ashadh–Kartik)',
+      region: 'Terai Plains & Inner Madhesh',
+      water: 'High (standing water 2–5 cm)',
+      duration: '110–150 days',
+      confidence: '97.1%',
+      tips: [
+        'Transplant seedlings 25–30 days old for best results.',
+        'Maintain 2–3 cm water depth in the vegetative stage.',
+        'Apply nitrogen in 3 splits: basal, tillering, panicle initiation.',
+        'Drain fields 10 days before harvest for even ripening.'
+      ]
+    },
+    'neem': {
+      name: 'Neem', sci: 'Azadirachta indica',
+      aliases: ['nim','neme','neim','neam','neen','neeem','nim tree','nimtree',
+                'nimb','निम','नीम','margosa'],
+      season: 'Perennial (Year-round)',
+      region: 'Terai & Lower-hills (up to 700m)',
+      water: 'Low (drought-tolerant)',
+      duration: '3–5 years to maturity',
+      confidence: '99.2%',
+      tips: [
+        'Neem is self-sustaining — minimal irrigation needed after establishment.',
+        'Neem oil (0.5%) spray acts as natural pesticide for other crops.',
+        'Leaves can be composted to enrich soil organic matter.',
+        'Best planted in rows as windbreak or shade trees.'
+      ]
+    },
+    'wheat': {
+      name: 'Wheat', sci: 'Triticum aestivum',
+      aliases: ['weet','whet','whete','wheit','wheta','whaet','waet','weat','wheatt',
+                'wheattt','गहुँ','gahu','gaahu','gehun','gehu'],
+      season: 'Rabi (Mangsir–Chaitra)',
+      region: 'Terai, Hills & Kathmandu Valley',
+      water: 'Moderate (4–6 irrigations)',
+      duration: '100–130 days',
+      confidence: '96.8%',
+      tips: [
+        'Sow between 15 November – 15 December for best yield.',
+        'First irrigation is critical at crown root initiation (20–25 DAS).',
+        'Apply 120 kg N/ha in split doses.',
+        'Scout for yellow rust during tillering — use resistant varieties.'
+      ]
+    },
+    'maize': {
+      name: 'Maize (Corn)', sci: 'Zea mays',
+      aliases: ['maise','maiz','maice','maize','maze','mais','mase','corn','corm','cornn',
+                'makka','maka','makkai','मकै','makke','corn plant'],
+      season: 'Spring (Chaitra–Ashadh) & Monsoon',
+      region: 'Hills, Terai & Inner-Terai of Nepal',
+      water: 'Moderate-High',
+      duration: '80–110 days',
+      confidence: '97.5%',
+      tips: [
+        'Plant at 60×25 cm spacing for optimum yield.',
+        'Critical water stages: silking and grain filling.',
+        'Top-dress with 60 kg N/ha at knee-high stage.',
+        'Fall Armyworm is a major threat — monitor leaves weekly.'
+      ]
+    },
+    'potato': {
+      name: 'Potato', sci: 'Solanum tuberosum',
+      aliases: ['pototo','potaato','potatoe','potatoo','patato','patato','ptato','poteto',
+                'aloo','alu','आलु','aloo plant','potato plant'],
+      season: 'Rabi & Spring (Mangsir–Jestha)',
+      region: 'Mid-hills & High-hills of Nepal (1200–3000m)',
+      water: 'Moderate (rain-fed or supplemental)',
+      duration: '70–120 days',
+      confidence: '97.9%',
+      tips: [
+        'Use certified seed potatoes to avoid disease carryover.',
+        'Hill up soil around the base to prevent greening of tubers.',
+        'Late blight is the biggest threat — apply fungicides preventively.',
+        'Harvest when foliage turns yellow and begins to die back.'
+      ]
+    },
+    'mustard': {
+      name: 'Mustard', sci: 'Brassica juncea',
+      aliases: ['mustad','mustart','musterd','musterd','mustered','mostad','mastard',
+                'tori','tori plant','राई','रायो','rayo','sarson'],
+      season: 'Rabi (Kartik–Falgun)',
+      region: 'Terai & Inner-Terai, Kathmandu Valley',
+      water: 'Low-Moderate (2–3 irrigations)',
+      duration: '90–110 days',
+      confidence: '96.3%',
+      tips: [
+        'Sow in rows 30 cm apart for easy weeding and harvesting.',
+        'Apply sulfur-containing fertilizers to boost oil content.',
+        'Aphid attack is common — monitor from flowering stage.',
+        'Harvest when 75% of pods turn yellow-brown.'
+      ]
+    },
+    'banana': {
+      name: 'Banana', sci: 'Musa acuminata',
+      aliases: ['bananna','bannana','banan','banane','bananaa','bananna','kela',
+                'kella','केरा','kera','plantain','plantane','platain'],
+      season: 'Perennial — plant March–April or August–September',
+      region: 'Terai & Sub-tropical hills up to 1200m',
+      water: 'High (frequent irrigation)',
+      duration: '12–18 months to first harvest',
+      confidence: '98.1%',
+      tips: [
+        'Plant in well-drained soil — waterlogging kills roots quickly.',
+        'Remove suckers leaving only 1–2 ratoon plants.',
+        'Apply potassium and phosphorus generously during bunch development.',
+        'Bag bunches with perforated polythene to improve quality.'
+      ]
+    },
+    'sugarcane': {
+      name: 'Sugarcane', sci: 'Saccharum officinarum',
+      aliases: ['sugar cane','sugarcain','sugarcan','sugercane','sugercain','ikhu',
+                'ikku','उखु','ukhu','ganna','gannna','cane'],
+      season: 'Spring (Falgun–Chaitra)',
+      region: 'Terai Plains — especially Rupandehi, Nawalpur',
+      water: 'High (8–10 irrigations)',
+      duration: '12–18 months',
+      confidence: '97.2%',
+      tips: [
+        'Use disease-free setts (3-bud cuttings) for planting.',
+        'Earth up the crop at 60 and 120 days to prevent lodging.',
+        'Top dress with nitrogen at 45, 90, and 120 days.',
+        'Harvest at optimal maturity (sucrose peak) in November–February.'
+      ]
+    },
+    'spinach': {
+      name: 'Spinach', sci: 'Spinacia oleracea',
+      aliases: ['spinich','spinache','spiinach','spinaach','spinnach','palak',
+                'palak saag','पालक','palack','spinash','spinaj'],
+      season: 'Winter (Kartik–Falgun)',
+      region: 'All agro-ecological zones of Nepal',
+      water: 'Moderate (every 5–7 days)',
+      duration: '40–50 days',
+      confidence: '97.6%',
+      tips: [
+        'Sow seeds directly in raised beds with well-drained fertile soil.',
+        'Apply nitrogen-rich compost at bed preparation stage.',
+        'Harvest outer leaves progressively to extend production.',
+        'Downy mildew is common in cold wet weather — ensure good airflow.'
+      ]
+    }
+  };
+
+  // ── Levenshtein Distance Algorithm ──
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    const dp = Array.from({length: m+1}, (_, i) => Array.from({length: n+1}, (_, j) => i === 0 ? j : j === 0 ? i : 0));
+    for (let i = 1; i <= m; i++)
+      for (let j = 1; j <= n; j++)
+        dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1]
+          : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+    return dp[m][n];
+  }
+
+  // ── Smart Plant Resolver ──
+  // Priority: 1) exact key  2) alias exact  3) key/alias contains  4) Levenshtein ≤ threshold
+  function resolvePlant(raw) {
+    const input = raw.trim().toLowerCase().replace(/[^a-z\u0900-\u097f ]/g, '');
+    if (!input) return null;
+
+    const keys = Object.keys(plantDB);
+
+    // 1. Exact key match
+    if (plantDB[input]) return { key: input, matched: input };
+
+    // 2. Exact alias match
+    for (const key of keys) {
+      if (plantDB[key].aliases.includes(input)) return { key, matched: input };
+    }
+
+    // 3. Substring / contains match (input inside key or key inside input)
+    for (const key of keys) {
+      if (key.includes(input) || input.includes(key)) return { key, matched: key };
+      if (plantDB[key].aliases.some(a => a.includes(input) || input.includes(a)))
+        return { key, matched: input };
+    }
+
+    // 4. Fuzzy Levenshtein — check against keys AND aliases
+    let bestKey = null, bestDist = Infinity;
+    const maxAllowed = Math.max(2, Math.floor(input.length * 0.4)); // 40% error tolerance
+
+    for (const key of keys) {
+      // Check against canonical key
+      const d = levenshtein(input, key);
+      if (d < bestDist) { bestDist = d; bestKey = key; }
+
+      // Check against each alias
+      for (const alias of plantDB[key].aliases) {
+        const da = levenshtein(input, alias);
+        if (da < bestDist) { bestDist = da; bestKey = key; }
+      }
+    }
+
+    if (bestDist <= maxAllowed) return { key: bestKey, matched: bestKey, fuzzy: true, dist: bestDist };
+
+    return null; // No match found
+  }
+
+  // ── Suggestion strip shown under loader ──
+  function setLoaderText(match) {
+    const loaderText = document.querySelector('.loader-text');
+    const loaderSub = document.querySelector('.loader-sub');
+    if (match && match.fuzzy) {
+      loaderText.textContent = `Identified as "${plantDB[match.key].name}"`;
+      loaderSub.textContent = `Smart correction applied — analyzing now…`;
+    } else if (match) {
+      loaderText.textContent = 'AI Scanning...';
+      loaderSub.textContent = 'Analyzing plant features & cross-referencing database';
+    } else {
+      loaderText.textContent = 'Searching database…';
+      loaderSub.textContent = 'Trying to find the closest match for your input';
+    }
+  }
+
+  function runAnalysis() {
+    const rawInput = document.getElementById('plantNameInput').value;
+    const hasImage = document.getElementById('previewBox').style.display !== 'none';
+    if (!rawInput.trim() && !hasImage) {
+      alert('Please enter a plant name or upload an image first.');
+      return;
+    }
+
+    const match = rawInput.trim() ? resolvePlant(rawInput) : { key: 'tomato', matched: 'tomato' };
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('resultsCard').classList.remove('visible');
+    document.getElementById('aiLoader').classList.add('visible');
+    setLoaderText(match);
+
+    setTimeout(() => {
+      document.getElementById('aiLoader').classList.remove('visible');
+      if (!match) {
+        // Show a friendly "not found" state instead of crashing
+        document.getElementById('emptyState').style.display = 'block';
+        document.getElementById('emptyState').innerHTML = `
+          <div class="empty-state-icon"><i class="fas fa-search"></i></div>
+          <h3>Plant Not Recognized</h3>
+          <p>We couldn't identify "<strong>${rawInput}</strong>".<br>Try a different spelling or a more common name.</p>
+        `;
+        return;
+      }
+      displayResults(plantDB[match.key], match);
+    }, 2600);
+  }
+
+  function displayResults(d, match) {
+    document.getElementById('resPlantName').textContent = d.name;
+    document.getElementById('resPlantSci').textContent = d.sci;
+    document.getElementById('resSeasonTag').textContent = '🌱 ' + d.season.split(' ')[0];
+    document.getElementById('resRegionTag').textContent = '📍 ' + d.region.split('&')[0].trim();
+    document.getElementById('resConfTag').textContent = '✓ Confidence: ' + d.confidence;
+    document.getElementById('resSeason').textContent = d.season;
+    document.getElementById('resRegion').textContent = d.region;
+    document.getElementById('resWater').textContent = d.water;
+    document.getElementById('resDuration').textContent = d.duration;
+
+    const rawInput = document.getElementById('plantNameInput').value.trim();
+    let correctionHtml = '';
+    if (match && match.fuzzy && rawInput.toLowerCase() !== d.name.toLowerCase()) {
+      correctionHtml = `<div style="display:flex;align-items:center;gap:8px;background:#FFF8E1;border:1px solid #FFE082;border-radius:8px;padding:10px 14px;margin-bottom:18px;font-size:0.82rem;color:#795548;"><i class="fas fa-magic" style="color:#F9A825;"></i><span>Smart correction: "<strong>${rawInput}</strong>" understood as <strong>${d.name}</strong></span></div>`;
+    }
+
+    const tipsContainer = document.getElementById('resTips');
+    tipsContainer.innerHTML = correctionHtml + d.tips.map(t =>
+      `<div class="tip-item"><i class="fas fa-check-circle"></i><span>${t}</span></div>`
+    ).join('');
+
+    document.getElementById('resultsCard').classList.add('visible');
+  }
+
+  // ── Enter key for analysis ──
+  document.getElementById('plantNameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') runAnalysis();
+  });
+
+  // ── Testimonial Slider ──
+  let currentSlide = 0;
+  const totalSlides = 3;
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.querySelectorAll('.slider-dot');
+
+  function goToSlide(n) {
+    currentSlide = n;
+    track.style.transform = `translateX(-${n * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === n));
+  }
+  document.getElementById('prevBtn').addEventListener('click', () => goToSlide((currentSlide - 1 + totalSlides) % totalSlides));
+  document.getElementById('nextBtn').addEventListener('click', () => goToSlide((currentSlide + 1) % totalSlides));
+  setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 5000);
+</script>
+</body>
+</html>
